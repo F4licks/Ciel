@@ -1,9 +1,11 @@
+mod nullify;
 mod settingsmonitor;
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 
 use crate::settingsmonitor::{high_graphics, low_graphics};
+use crate::nullify::nullify;
 
 #[derive(Parser)]
 #[command(name = "Ciel")]
@@ -20,6 +22,9 @@ enum Commands {
 
     #[command(name = "quality", alias = "ql")]
     Quality,
+
+    #[command(name = "nullify", alias = "nu")]
+    Nullify,
 }
 
 fn main() -> Result<()> {
@@ -31,6 +36,7 @@ fn main() -> Result<()> {
 
         Commands::Quality => high_graphics()
             .context("Не удалось применить настройки quality / high graphics")?,
+        Commands::Nullify => nullify(),
     }
 
     Ok(())
